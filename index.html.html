@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary Raniya</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap');
+
+        :root {
+            --primary-pink: #ffb7c5;
+            --dark-pink: #d63384;
+            --soft-bg: #fff0f5;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            font-family: 'Nunito', sans-serif;
+            color: #444;
+            overflow-x: hidden;
+        }
+
+        /* --- WELCOME SCREEN --- */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--soft-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .welcome-dialog {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 4px solid var(--primary-pink);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        .welcome-dialog h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+
+        .enter-btn {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.1);
+            background: #ff4d94;
+        }
+
+        /* --- MAIN CONTENT --- */
+        #main-wrapper {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 { font-family: 'Dancing Script', cursive; color: var(--dark-pink); }
+
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .timer-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 2px solid var(--primary-pink);
+            margin: 20px 0;
+        }
+
+        #timer { font-size: 1.6rem; font-weight: bold; color: var(--dark-pink); }
+
+        .memory-img {
+            
+    display: block;        /* Image ko center karne ke liye */
+    margin: 15px auto;     /* Image ke upar niche jagah aur centering */
+    width: 100%;           /* Mobile pe full width rahegi */
+    max-width: 500px;      /* Image ko 500px se bara nahi hone dega (Desktop pe) */
+    height: auto;          /* Height apne aap set hogi */
+    max-height: 450px;     /* Image bohot lambi nahi hogi */
+    object-fit: contain;   /* Puri image dikhegi bina cut huye */
+    border-radius: 20px;   /* Corners thode round ho jayenge */
+    border: 4px solid var(--primary-pink);
+    background-color: #fff; /* Agar photo lambi ho to sides pe white background */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Thoda sa shadow taake pyara lage */
+}
+        }
+
+        .paragraph-space {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #555;
+            padding: 10px;
+        }
+
+        /* --- TAP TO REVEAL SECTION --- */
+        /* Boxes ko ek line mein aur center karne ke liye */
+.reveal-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Mobile pe images khud niche aa jayengi */
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Har box ka size fix karne ke liye */
+.reveal-box {
+    position: relative;
+    width: 180px;      /* Box ki chorai */
+    height: 180px;     /* Box ki lambai (Square shape best lagti hai) */
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--primary-pink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.reveal-box:hover {
+    transform: scale(1.05); /* Tap karne se pehle halka sa upar ayega */
+}
+
+/* Box ke andar ki image ko set karne ke liye */
+.reveal-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ye image ko box ke andar perfect "fill" kar dega */
+    opacity: 0;        /* Shuru mein hidden rahegi */
+    transition: 0.5s ease;
+}
+
+.reveal-box.active img {
+    opacity: 1;        /* Tap karne ke baad nazar aayegi */
+}
+
+.reveal-box::before {
+    content: 'Tap ❤️';
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+    z-index: 1;
+}
+
+.reveal-box.active::before {
+    display: none;     /* Photo dikhne par text gayab ho jayega */
+}
+
+        /* --- DATE PLACES --- */
+        .date-place {
+            margin-bottom: 50px;
+            border-bottom: 1px dashed var(--primary-pink);
+            padding-bottom: 30px;
+        }
+        .date-place:last-child { border: none; }
+
+        /* --- POETRY SECTION --- */
+        .poetry-box {
+            background: #fffafa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 8px solid var(--dark-pink);
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #333;
+        }
+
+        /* --- LYRICS & UI --- */
+        .lyrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .song-box { background: var(--soft-bg); padding: 15px; border-radius: 15px; text-align: left; border-left: 5px solid var(--dark-pink); }
+        .sig-input { border: none; border-bottom: 2px solid var(--dark-pink); background: transparent; width: 80%; max-width: 300px; font-family: 'Dancing Script', cursive; font-size: 2rem; text-align: center; color: var(--dark-pink); margin-top: 20px; outline: none; }
+
+        /* --- HEARTS --- */
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart { position: absolute; color: rgba(214, 51, 132, 0.2); animation: float 6s linear infinite; }
+        @keyframes float { 0% { transform: translateY(110vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+
+        #secret-message { display: none; text-align: left; padding: 10px; }
+        @media (max-width: 600px) { .lyrics-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-dialog">
+            <h1>Welcome Raniya My Love</h1>
+            <button class="enter-btn" onclick="startApp()">Enter</button>
+        </div>
+    </div>
+
+    <div class="heart-bg" id="heart-bg"></div>
+
+    <div id="main-wrapper">
+        <header style="text-align: center; padding-top: 50px;">
+            <h1>Happy 4th Anniversary</h1>
+            <div class="timer-box">
+                <div id="timer">Calculating...</div>
+                <p style="font-size: 0.8rem; color: #999;">Since Dec 19, 2021</p>
+            </div>
+        </header>
+
+        <!-- Memory Section -->
+        <section class="section-card">
+            <h3>My Favorite Memory with You</h3>
+            <br>
+            <img src="fav_memory.jpg" class="memory-img" alt="My Favorite Memory">                <p>
+                My Favorite memory is not only one with you but almost every other day with you is my favorite meri jaan, lekin wo lamha jab mein ne tumhen zindagi mein
+                     pehli baar apni aankho se dekha tha apnay qareeb jab tum Luckyone mein arahi thi, UFFFFF kya nazara tha, Tumhen wo tumhari dressing nahi pasand but tbh
+                    trust me you were looking so pretty. Baby jesa kay aap dekh sakti hain uper picture mein this was the most memorable and favorite moment with you and zindagi
+                    ka sab se best lamha. Tum mere itne qareeb thi kay bas kya batau, ham dono sath chipke huay thay. Mein tumhare jism ko mehsoos kar paa raha thaa ufff. Tumhari 
+                    awaaz itni khubsurat mere dil ko naram kardene wali ufff itniiii pyaaariii awazzzzzzzz. I LOVE ITTT. Mein bayaan nahi kar sakta mein kitna pyaar bhhara mehsoos kar 
+                    kar raha tha us time pe. Tumhari saansen meri saanso se takraa rahi thi, itni zyada qareeb kay mein kya batau. Mera dil kar raha tha kay mein isee arcade game mein
+                    tumhen chumna shuru kardu itna ganday wala I LOVE YOU SO MUCH <3                </p>
+            </div>
+        </section>
+
+        <!-- The Letter (Locked) -->
+        <section class="section-card">
+            <div id="lock-ui">
+                <h3>A Letter for My Queen 🔒</h3>
+                <p style="margin: 15px 0;">Enter our date (191221):</p>
+                <input type="password" id="pass" style="padding: 8px; border-radius: 10px; border: 1px solid var(--primary-pink); text-align: center;">
+                <br>
+                <button class="enter-btn" style="margin-top: 15px; padding: 10px 20px; font-size: 1rem;" onclick="unlock()">Unlock</button>
+            </div>
+            <div id="secret-message">
+                <h3>My Dearest Raniya,</h3>
+                <br>
+                <p>
+                    Happy Anniversary! I can't believe it's been this long since we started our journey together. 
+                    Meri jaan meri shahzadi, Meri pyaari Raniya. I love you so much. Ahmed really loves you alot, itna 
+                    zyada kay you can't even imagine. I cant beleive kay hamnay 4 saal aik sath guzaar liye hain, 4 saal
+                    ka matlab jaanti hou? Ham bacho se baray ho chukay hain. Tum 13 ki thi, Mein 16 ka tha. Mein ne nahi
+                    socha tha kay tum meri zindagi mein itna aagay jaaogi, itna lamba sath hoga hamara Alhamdulillah se. 
+                    Meri janayman I love you alot. In 4 saalo mein hamnay bohot kuch dekha hai literally bohot kuch dekha hai
+                    itna kuch dekha hai kay aik aam banda wo sab soch bhi nhi sakta tha, tumne bhi, mein ne bhi lekin mujhay 
+                    fakhar hai hampe kay hamne kabhi bhi aik dusre ka saath nahi chhora kabhi bhi. Mujhay umeed hai Raniya
+                    kay ham dono kabhi us andhero mein nahi jayenge Ameen sum Ameen. Tumhari har haal mein bas mein salamti chahta hun
+                    har haal mein bas tum safe raho mera hamesha yeh tarjeeh rahi hai. Tum meri zindagi mein aik ahem kirdaar rakhti hou
+                    Tum se barh mere paas zindagi mein kuch nahi hai. Hamne zindagi mein be tahasha dard waghera sahaa hai jahan se log
+                    himmat haar kar move on kar jaate hain, ham wahan wahan se dubara janam leke apni zindagi ki shuruaat kartay hain.
+                    Mein tumse bohot muhabbat karta hun mujhay umeed hai tumhen ab tak tou yaqeen agaya hoga meri muhabbat ka mein ne 
+                    bhi kai ghaltiyan ki. boht kuch bhhand karay mein bhi qasurwaar hun. Lekin ab ham ne is andhere is khadday mein nahi
+                    jaana Raniya. Mujhse waada karna is chez ka tum. Mein apni naslen barhana chahta hun aagay tumhare sath. Tum bohot ehem ho
+                    meri zindagi kay andar tumse barh kar mere pas kuch nahi hai literelly. I really love you so much. Mujhay aaj bhi yad hai 
+                    jab tum meri zindagi mein ayi thi pehli baar tumhen insta par dekha tha mein ne yaqeen nahi kara tha aur na hi kabhi socha 
+                    tha kay mera tumse aesa relationship hoga aur itna zyada mazboot houga. Hamari kya hi umar thi us time pe jab hamne aik dusre
+                    ko paaya tha. Bachay thay nadaan thay magar aaj ham adults hounay kay qareeb hain aur tum 18 ki hounay wali ho mein 21th year 
+                    mein jaanay waala hu. Ham ab mature hain humein zindagi ko ab bilkul maturity kay sath sincerity kay sath loyalty kay sath hosh
+                    o hawaaas kay sath agay lekar jaana hai. ab ham mazeed ghaltiyan nahi kar saktay kion kay ab ham baray hogaye hain hamari zuban 
+                    mein ab ham BIG CATS hain. Kittens nahi hain ab ham. Meri Laaadooo Rani Its actually been 4 YEARS OFFICIALLY. Tumhen mein dil se
+                    congratulate karta hun kay hamne itni zyada mushkilen jhhel kar is rishtay ko aaj tak qaayem rakha hai. UNBELEIVABLE LITERELLY 
+                    Meri Shahzadi Ranii <3 Ahmed Ki Jaan hou na tum tou Ahmed Ki Laado Rani. Mujhay yaad hai jab mein ne tumhare khushi kay liye 
+                    VM Art Gallery pe tumhen surprise kara tha. Tum bohot khush nazar aayi mujhay, Itni Hot Desi Baddie Lagri thi us din tum Bilkul
+                    dream girl meri. Ahmed Ki Jaan. Mein ne tumhen jou hug waghera wo sab kara tha wo mein ne hawas kay us mein nahi kiya tha mein 
+                    sharminda houta hu kay mein ne tumhen uncomfortable kara halanke meri aesi wesi koi niyat nahi thi sach mein. I am still SORRY
+                    for that. Sab se fav chez meri wo bhi thi jab ham INDRIVE mein bethay thay aur tumhara sar mere kandho par tha aur tumne mera 
+                    hath khud se pakar apnay chest par rakha tha UFFFFFF kya lovely romantic moment tha wo. Us time agar ham akele houtay tou me
+                    tumhen apnay honto se batata kay meri shiddat kya hai tumse muhabbat ki. Meri Pyaari si laaaadli. I really love you so so so 
+                    much. Mujhse waada karna wapis kay tum mujhay kabhi bhi nahi chorogi kabhi bhi matlab KABHI NAHI. Tum sirf MERI hou aur meiin
+                    TUMHEN kaheen nahi jaanay de sakta. MERI JAAN MERI RANI MERE LOVEEEEEE. MERI BADDIE AHES YOU ALOTTTTTTTTT!!!!!!!!!
+                </p>
+
+                <!-- TAP TO REVEAL SECTION -->
+                <h3 style="margin-top: 40px; text-align: center;">Surprise! Tap these:</h3>
+                <div class="reveal-container">
+                    <div class="reveal-box" onclick="this.classList.toggle('active')">
+                        <img src="reveal1.jpg" alt="Secret Photo 1">
+                    </div>
+                    <div class="reveal-box" onclick="this.classList.toggle('active')">
+                        <img src="reveal2.jpg" alt="Secret Photo 2">
+                    </div>
+                    <div class="reveal-box" onclick="this.classList.toggle('active')">
+                        <img src="reveal3.jpg" alt="Secret Photo 3">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATE PLACES SECTION -->
+        <section class="section-card">
+            <h2>Our Beautiful Dates</h2>
+            <br><br>
+
+            <!-- 1st Place -->
+            <div class="date-place">
+                <h3>1. Onderland, Lucky One</h3>
+                <img src="date1.jpg" class="memory-img" alt="Onderland">
+                <div class="paragraph-space">
+                    <p>
+                        <!-- ADD YOUR TEXT FOR ONDERLAND HERE -->
+                        Yeh hamari first ever date. Baddie ban kar ayi thi tum aik dam. I loved it so much. Moti Baby cutie.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2nd Place -->
+            <div class="date-place">
+                <h3>2. Agha Khan Hospital</h3>
+                <img src="date2.jpg" class="memory-img" alt="Agha Khan">
+                <div class="paragraph-space">
+                    <p>
+                        <!-- ADD YOUR TEXT FOR AGHA KHAN HERE -->
+                        Yeh hamari second date jou kay bohot unexpected thi. achanak achanak hogayi. Shy date thi yeh thori magar maza aya                    </p>
+                </div>
+            </div>
+
+            <!-- 3rd Place -->
+            <div class="date-place">
+                <h3>3. Dolmen Mall, Tariq Road</h3>
+                <img src="date3.jpg" class="memory-img" alt="Dolmen Mall">
+                <div class="paragraph-space">
+                    <p>
+                        <!-- ADD YOUR TEXT FOR DOLMEN HERE -->
+                        Yeh hamari pehli aesi date thi jis mein hamnay achay se time spend kara ufff kya ungli ki thi :p 
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4th Place -->
+            <div class="date-place">
+                <h3>4. VM Art Gallery, Bahadurabad</h3>
+                <img src="date4.jpg" class="memory-img" alt="VM Art Gallery">
+                <div class="paragraph-space">
+                    <p>
+                        <!-- ADD YOUR TEXT FOR VM ART GALLERY HERE -->
+                        Yeh Hamari Surprise date thi aur ham kafi chipku thay is mein. Bechari ko spaghetti nahu mili AWWW 
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POETRY SECTION -->
+        <section class="section-card">
+            <h3>Poetry for My Jaan</h3>
+            <div class="poetry-box">
+                <p>
+                    "Hazaron se baat nahi karni,<br>
+                    Humein sirf hazaron baatein tumse karni hain."
+                </p>
+            </div>
+            <div class="poetry-box">
+                <p>
+                    "Tumhara sath hona hi kaafi hai,<br>
+                    Tumhari muskurahat hi meri har khushi ki chaabi hai."
+                </p>
+            </div>
+            <div class="poetry-box">
+                <p>
+                    "Tum mere aadat nahi zarurat hou,<br>
+                    woh zarurat jou kabhi kamm nahi houti."
+                </p>
+            </div>
+        </section>
+
+        <!-- Song Dedication -->
+        <section class="section-card">
+            <h3>Songs Dedication</h3>
+            <div class="lyrics-grid">
+                <div class="song-box"><h4>Song 1</h4><p>"Sagar ki gehrayi se..."</p></div>
+                <div class="song-box"><h4>Song 2</h4><p>"Tera Mera Pyar Amar..."</p></div>
+                <div class="song-box"><h4>Song 3</h4><p>"Wada Raha Pyaar se..."</p></div>
+                <div class="song-box"><h4>Song 4</h4><p>"Kesariyaa tera Ishq..."</p></div>
+            </div>
+        </section>
+
+        <!-- Promise Section -->
+        <section class="section-card">
+            <h3> Promise Section </h3>
+            <div class="paragraph-space">
+                <p>
+                    Mujhse waada karo kay tum mujhay kabhi bhi nahi chorogi, Kabhi Kisi teesray shakhs ko hamari zindagii mein nahi laaogi...
+                </p>
+            </div>
+            <div style="margin-top: 30px;">
+                <p style="font-size: 0.9rem;">Sign here, Raniya:</p>
+                <input type="text" class="sig-input" placeholder="Your Name">
+            </div>
+        </section>
+
+        <footer style="padding: 40px; text-align: center; color: #888;">
+            Made with Love for Raniya by Ahmed ❤️
+        </footer>
+    </div>
+
+    <script>
+        function startApp() {
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                document.getElementById('main-wrapper').style.display = 'block';
+                setInterval(createHeart, 400);
+            }, 800);
+        }
+
+        function unlock() {
+            const p = document.getElementById('pass').value;
+            if(p === "191221") {
+                document.getElementById('lock-ui').style.display = 'none';
+                document.getElementById('secret-message').style.display = 'block';
+            } else {
+                alert("Wrong date, baby!");
+            }
+        }
+
+        const start = new Date("December 19, 2021 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = now - start;
+            const days = Math.floor(d / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((d % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+        }, 1000);
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.innerHTML = '❤';
+            h.className = 'heart';
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (Math.random() * 20 + 10) + "px";
+            h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.getElementById('heart-bg').appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }
+    </script>
+</body>
+</html>
